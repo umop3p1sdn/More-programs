@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>More programs · Sjoerd v Room</title>
+<meta name="description" content="Free games and apps by Sjoerd v Room that run right in your browser — on your phone or in a Meta Quest. No install, no account.">
+<meta property="og:title" content="More programs · Sjoerd v Room">
+<meta property="og:description" content="Free games and apps that run right in your browser — on your phone or in a Meta Quest. No install, no account.">
+<meta property="og:image" content="https://umop3p1sdn.github.io/More-programs/img/og.jpg">
+<meta property="og:url" content="https://umop3p1sdn.github.io/More-programs/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f1a">
+<style>
+  :root { --bg:#0b0f1a; --kaart:#121a2b; --rand:#1f2a40; --tekst:#eef2f8; --zacht:#a9b4c8; --accent:#22d3ee; --knop:#22d3ee; --knoptekst:#04121a; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--tekst); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+  header { padding:44px 0 18px; text-align:center; }
+  header .klein { color:var(--accent); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:13px; }
+  header h1 { margin:8px 0 10px; font-size:clamp(30px,6vw,52px); line-height:1.08; letter-spacing:-.01em; }
+  header p { margin:0 auto; max-width:620px; color:var(--zacht); font-size:clamp(16px,2.4vw,19px); }
+  .pluspunten { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:18px 0 6px; padding:0; list-style:none; }
+  .pluspunten li { background:#16213a; border:1px solid var(--rand); border-radius:999px; padding:6px 12px; font-size:14px; color:#d6deea; }
+  .filters { display:flex; justify-content:center; gap:8px; margin:22px 0 8px; flex-wrap:wrap; }
+  .filters button { font:600 15px system-ui,sans-serif; color:var(--tekst); background:#121a2b; border:1px solid var(--rand); border-radius:999px; padding:9px 16px; cursor:pointer; min-height:44px; }
+  .filters button[aria-pressed="true"] { background:var(--accent); color:var(--knoptekst); border-color:var(--accent); }
+  .raster { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:20px; padding:16px 0 30px; }
+  .kaart { background:var(--kaart); border:1px solid var(--rand); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; }
+  .kaart[hidden] { display:none; }
+  .beeld { position:relative; display:block; aspect-ratio:16/9; background:#0e1524; }
+  .beeld img { width:100%; height:100%; object-fit:cover; display:block; }
+  .live { position:absolute; left:10px; top:10px; background:rgba(4,10,18,.82); color:#fff; border-radius:999px; padding:4px 10px 4px 8px; font:700 13px system-ui,sans-serif; display:none; align-items:center; gap:6px; }
+  .live::before { content:""; width:8px; height:8px; border-radius:50%; background:#2ee66b; box-shadow:0 0 0 3px rgba(46,230,107,.25); }
+  .live.aan { display:inline-flex; }
+  .hier { position:absolute; right:10px; top:10px; background:var(--accent); color:var(--knoptekst); border-radius:999px; padding:4px 10px; font:800 12px system-ui,sans-serif; }
+  .inhoud { padding:16px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .labels { display:flex; flex-wrap:wrap; gap:6px; }
+  .labels span { font-size:12.5px; font-weight:600; color:#cfe3ff; background:#182540; border-radius:6px; padding:3px 8px; }
+  .kaart h2 { margin:0; font-size:22px; line-height:1.2; }
+  .kaart p { margin:0; color:var(--zacht); flex:1; }
+  .speel { display:flex; align-items:center; justify-content:center; gap:8px; min-height:50px; border-radius:12px; background:var(--knop); color:var(--knoptekst); font:800 17px system-ui,sans-serif; text-decoration:none; margin-top:4px; }
+  .speel:active { transform:translateY(1px); }
+  .speel:focus-visible, .filters button:focus-visible, .deel button:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  .deel { margin:6px 0 40px; background:#101828; border:1px solid var(--rand); border-radius:18px; padding:22px; display:flex; gap:22px; align-items:center; flex-wrap:wrap; justify-content:center; text-align:center; }
+  .deel img { width:132px; height:132px; border-radius:10px; background:#fff; padding:6px; image-rendering:pixelated; }
+  .deel h3 { margin:0 0 6px; font-size:22px; }
+  .deel p { margin:0 0 12px; color:var(--zacht); }
+  .deel button { font:800 16px system-ui,sans-serif; background:#fff; color:#0b0f1a; border:0; border-radius:12px; padding:13px 20px; cursor:pointer; min-height:48px; }
+  footer { color:#7f8aa0; font-size:14px; text-align:center; padding:0 0 40px; }
+  footer a { color:#b9c6dc; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#2ee66b; color:#04120a; font-weight:800; padding:10px 18px; border-radius:10px; display:none; }
+  @media (prefers-reduced-motion:no-preference) { .kaart { transition:transform .15s ease; } .kaart:hover { transform:translateY(-3px); } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="klein">Sjoerd v Room · indie developer</div>
+  <h1>More programs</h1>
+  <p>Games and apps I build myself — they run right in your browser, on your phone or in a Meta Quest.</p>
+  <ul class="pluspunten"><li>✓ Free</li><li>✓ No install</li><li>✓ No account</li><li>✓ Works on phone &amp; VR</li></ul>
+  <div class="filters" role="group" aria-label="Show">
+    <button type="button" data-f="alles" aria-pressed="true">All</button>
+    <button type="button" data-f="vr" aria-pressed="false">🥽 VR games</button>
+    <button type="button" data-f="telefoon" aria-pressed="false">📱 Phone apps</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="raster" id="raster"></div>
+
+  <section class="deel" aria-label="Share this page">
+    <img src="img/qr.png" alt="QR code to umop3p1sdn.github.io/More-programs" width="132" height="132">
+    <div>
+      <h3>Share with a friend</h3>
+      <p>Scan the code or send the link — everything opens straight in the browser.</p>
+      <button type="button" id="deelKnop">🔗 Share this page</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Made in Ede, the Netherlands, by Sjoerd v Room · source on <a href="https://github.com/umop3p1sdn" rel="noopener">GitHub</a><br>
+  The apps count visitors anonymously (no names, no location, no cookies).
+</footer>
+<div class="toast" id="toast" role="status">Link copied</div>
+
+<script>
+const DB = 'https://tracker-app-5ab7d-default-rtdb.europe-west1.firebasedatabase.app';
+// Nieuwste bovenaan (zoals Lucas Pope). soort: vr / telefoon (beide mag).
+const PROGRAMMAS = [
+  { id:'tracker', naam:'HO-ME Live Tracker', url:'https://umop3p1sdn.github.io/Tracker/', img:'img/tracker.jpg', soort:['telefoon'], labels:['📱 Phone','🏍 Ride together'], knop:'Open app',
+    tekst:'Ride together with friends: see everyone live on the map, share your route and get spoken turn-by-turn directions, live traffic and speed-camera warnings. No account — just share a code. Add it to your home screen.' },
+  { id:'checkers', naam:'Checkers', url:'https://umop3p1sdn.github.io/Checkers-/', img:'img/checkers.jpg', soort:['vr','telefoon'], labels:['📱 Phone','🥽 Meta Quest','👥 Online'], knop:'Play now',
+    tekst:'International draughts on a 10×10 board — rebels against soldiers, and a captured piece is taken out in style. Play the computer (3 levels), a friend on the same phone, or online with a code.' },
+  { id:'basket', naam:'Basketball Manager', url:'https://umop3p1sdn.github.io/basket/', img:'img/basket.jpg', soort:['telefoon'], labels:['📱 Phone','🏀 For coaches'], knop:'Open app',
+    tekst:'One shared page for your whole basketball team: who plays, a fair lineup rotation so everyone gets court time, the game schedule, carpool and table duty. Parents join with a code.' },
+  { id:'stepforward', naam:'Step Forward', url:'https://umop3p1sdn.github.io/Step-forward/', img:'img/stepforward.jpg', soort:['vr'], labels:['🥽 Meta Quest','🔫 Arcade shooter'], knop:'Play now',
+    tekst:'An arcade VR shooter in the spirit of the classic light-gun games. Move from cover to cover through abandoned streets, take on soldiers and vehicles, and unlock new weapons and gear. Play it straight in the Quest browser.' },
+  { id:'piano', naam:'Piano Coach', url:'https://umop3p1sdn.github.io/piano/', img:'img/piano.jpg', soort:['telefoon'], labels:['📱 Phone','🎹 Your own keyboard'], knop:'Start practicing',
+    tekst:'Learn a song key by key on your own keyboard. Piano Coach listens through your phone\'s microphone, hears which note you play and moves on when it\'s right. Import MIDI or pick free sheet music.' },
+  { id:'cosmic', naam:'Cosmic Shooter', url:'https://umop3p1sdn.github.io/Cosmic/', img:'img/cosmic.jpg', soort:['vr'], labels:['🥽 Meta Quest','🚀 Space shooter'], knop:'Play now',
+    tekst:'Fly through alien worlds — from the pyramids to deep space — and shoot down whole fleets. Every level ends with a boss with its own attack. Machine gun, rockets, shotgun, laser and lightning, three difficulty settings.' },
+  { id:'diepetrip', naam:'Diepe Trip', url:'https://umop3p1sdn.github.io/VR/', img:'img/diepetrip.jpg', soort:['vr'], labels:['🥽 Meta Quest','🌀 Music trip'], knop:'Play now',
+    tekst:'A psychedelic ride through plasma tunnels, fractal space and kaleidoscopes, moving to the beat. Shoot the snakes of blocks winding around you — tiny fast ones and giants that take a few hits.' },
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const van = new URLSearchParams(location.search).get('from');
+const raster = document.getElementById('raster');
+raster.innerHTML = PROGRAMMAS.map(P => `
+  <article class="kaart" data-id="${P.id}" data-soort="${P.soort.join(' ')}">
+    <a class="beeld" href="${P.url}" rel="noopener" aria-label="${esc(P.naam)}">
+      <img src="${P.img}" alt="${esc(P.naam)}" loading="lazy" width="960" height="540">
+      <span class="live" aria-live="polite"></span>
+      ${van === P.id ? '<span class="hier">You came from here</span>' : ''}
+    </a>
+    <div class="inhoud">
+      <div class="labels">${P.labels.map(l => `<span>${esc(l)}</span>`).join('')}</div>
+      <h2>${esc(P.naam)}</h2>
+      <p>${esc(P.tekst)}</p>
+      <a class="speel" href="${P.url}" rel="noopener">▶ ${esc(P.knop)}</a>
+    </div>
+  </article>`).join('');
+
+// Filter: alles / VR / telefoon
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const f = b.dataset.f;
+  document.querySelectorAll('.kaart').forEach(k => { k.hidden = f !== 'alles' && !k.dataset.soort.split(' ').includes(f); });
+}));
+
+// Live: "3 playing now" — alleen tonen als er iemand is (0 is geen reclame)
+async function live() {
+  await Promise.all(PROGRAMMAS.map(async P => {
+    try {
+      const r = await fetch(`${DB}/stats/apps/${P.id}/online.json`, { cache:'no-store' });
+      const d = await r.json(), nu = Date.now();
+      const n = d && typeof d === 'object' ? Object.values(d).filter(t => typeof t === 'number' && nu - t < 150000).length : 0;
+      const el = document.querySelector(`.kaart[data-id="${P.id}"] .live`);
+      el.textContent = n ? `${n} ${P.soort.includes('vr') || P.knop === 'Play now' ? 'playing' : 'using it'} now` : '';
+      el.classList.toggle('aan', n > 0);
+    } catch (e) {}
+  }));
+}
+live(); setInterval(live, 30000);
+
+// Delen
+const toast = t => { const e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 1800); };
+document.getElementById('deelKnop').addEventListener('click', async () => {
+  const d = { title:'More programs · Sjoerd v Room', text:'Free games and apps that run right in your browser — phone or Meta Quest:', url:'https://umop3p1sdn.github.io/More-programs/' };
+  if (navigator.share) { try { await navigator.share(d); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(d.url); toast('Link copied'); } catch (e) { prompt('Copy this link:', d.url); }
+});
+</script>
+</body>
+</html>

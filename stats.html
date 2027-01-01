@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gebruik 2027 · More programs</title>
+<style>
+  .viz-root { color-scheme:dark; --surface-0:#0f0f10; --surface-1:#191919; --rand:#2a2a2a; --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2c2c2c; --series-1:#338ced; --good:#0aac23; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface-0); color:var(--text-primary); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 50px; }
+  h1 { margin:6px 0 2px; font-size:26px; }
+  .sub { color:var(--text-secondary); margin:0 0 18px; }
+  .tegels { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:22px; }
+  .tegel { background:var(--surface-1); border:1px solid var(--rand); border-radius:12px; padding:12px 14px; }
+  .tegel .l { color:var(--text-secondary); font-size:13px; }
+  .tegel .g { font-size:30px; font-weight:750; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .app { background:var(--surface-1); border:1px solid var(--rand); border-radius:14px; padding:14px 16px 10px; margin-bottom:14px; }
+  .kop { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin-bottom:6px; }
+  .kop h2 { margin:0; font-size:18px; flex:1 1 180px; }
+  .cijfer { color:var(--text-secondary); font-size:13px; }
+  .cijfer b { color:var(--text-primary); font-size:16px; font-variant-numeric:tabular-nums; }
+  .nu b::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--good); margin-right:6px; vertical-align:middle; }
+  .nu.stil b::before { background:#555; }
+  svg { display:block; width:100%; height:auto; overflow:visible; }
+  svg text { fill:var(--text-secondary); font:11px system-ui,sans-serif; }
+  .tip { position:fixed; pointer-events:none; background:#000; color:#fff; border:1px solid #444; border-radius:8px; padding:6px 9px; font-size:13px; display:none; z-index:9; white-space:nowrap; }
+  details { margin:2px 0 4px; color:var(--text-secondary); font-size:13px; }
+  summary { cursor:pointer; padding:4px 0; }
+  table { border-collapse:collapse; margin:6px 0; font-variant-numeric:tabular-nums; }
+  td, th { padding:3px 12px 3px 0; text-align:right; color:var(--text-primary); } th { color:var(--text-secondary); font-weight:600; text-align:left; }
+  .fout { background:#3a1515; border:1px solid #6b2a2a; padding:10px 12px; border-radius:10px; margin-bottom:14px; display:none; }
+</style>
+</head>
+<body class="viz-root">
+<div class="wrap">
+  <h1>Gebruik 2027</h1>
+  <p class="sub">Alle programma's van umop3p1sdn.github.io · bijgewerkt <span id="tijd">—</span> · dit adres staat nergens gelinkt</p>
+  <div class="fout" id="fout"></div>
+  <div class="tegels">
+    <div class="tegel"><div class="l">Nu open (alles)</div><div class="g" id="tNu">–</div></div>
+    <div class="tegel"><div class="l">Vandaag</div><div class="g" id="tVandaag">–</div></div>
+    <div class="tegel"><div class="l">Deze maand</div><div class="g" id="tMaand">–</div></div>
+    <div class="tegel"><div class="l">Heel 2027</div><div class="g" id="tJaar">–</div></div>
+  </div>
+  <div id="lijst"></div>
+  <p class="sub">"Nu open" = een teken in de laatste 2,5 minuut. "Per dag" = verschillende toestellen die het programma die dag openden (elk toestel telt 1× per dag). Anoniem: geen namen, geen plek.</p>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const DB = 'https://tracker-app-5ab7d-default-rtdb.europe-west1.firebasedatabase.app';
+const APPS = [['tracker','HO-ME Live Tracker'],['checkers','Checkers'],['basket','Basketball Manager'],['stepforward','Step Forward'],['piano','Piano Coach'],['cosmic','Cosmic Shooter'],['diepetrip','Diepe Trip']];
+const JAAR = 2027, START = Date.UTC(JAAR, 0, 1), DAGEN = 365;
+const MAAND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const dagKey = i => { const d = new Date(START + i * 864e5); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
+const vandaagKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const fmt = n => n.toLocaleString('nl-NL');
+const tip = document.getElementById('tip');
+function toonTip(e, t) { tip.textContent = t; tip.style.display = 'block'; const x = (e.touches ? e.touches[0] : e).clientX, y = (e.touches ? e.touches[0] : e).clientY;
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, x + 12) + 'px'; tip.style.top = (y - 38) + 'px'; }
+document.addEventListener('scroll', () => tip.style.display = 'none', { passive: true });
+
+// Staafgrafiek: 365 dunne staven, één kleur, maand-ticks, raster zacht.
+function grafiek(reeks, naam) {
+  const W = 1000, H = 150, L = 34, R = 6, T = 8, B = 20, pw = W - L - R, ph = H - T - B;
+  const max = Math.max(1, ...reeks), stap = max <= 5 ? 1 : Math.pow(10, Math.floor(Math.log10(max))) * (max / Math.pow(10, Math.floor(Math.log10(max))) > 5 ? 2 : 1);
+  const top = Math.ceil(max / stap) * stap, bw = pw / DAGEN;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${naam}: gebruikers per dag in ${JAAR}, hoogste ${max}">`;
+  for (let v = 0; v <= top; v += stap) { const y = T + ph - v / top * ph; s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
+  for (let m = 0; m < 12; m++) { const i = (Date.UTC(JAAR, m, 1) - START) / 864e5, x = L + i * bw; s += `<line x1="${x}" x2="${x}" y1="${T + ph}" y2="${T + ph + 4}" stroke="var(--grid)"/><text x="${x + 2}" y="${H - 4}">${MAAND[m]}</text>`; }
+  reeks.forEach((v, i) => { if (!v) return; const h = Math.max(1.5, v / top * ph), x = L + i * bw;
+    s += `<rect x="${x + 0.3}" y="${T + ph - h}" width="${Math.max(1, bw - 0.6)}" height="${h}" rx="${Math.min(2, bw / 2)}" fill="var(--series-1)"/>`; });
+  s += `<rect class="hit" x="${L}" y="${T}" width="${pw}" height="${ph + B}" fill="transparent"/></svg>`;
+  return s;
+}
+function koppelTip(svgEl, reeks) {
+  const hit = svgEl.querySelector('.hit');
+  const zet = e => { const r = svgEl.getBoundingClientRect(), x = ((e.touches ? e.touches[0] : e).clientX - r.left) / r.width * 1000;
+    const i = Math.floor((x - 34) / ((1000 - 40) / DAGEN)); if (i < 0 || i >= DAGEN) return;
+    const d = new Date(START + i * 864e5); toonTip(e, `${d.getUTCDate()} ${MAAND[d.getUTCMonth()]}: ${reeks[i] || 0} gebruikers`); };
+  hit.addEventListener('mousemove', zet); hit.addEventListener('touchstart', zet, { passive: true }); hit.addEventListener('touchmove', zet, { passive: true });
+  hit.addEventListener('mouseleave', () => tip.style.display = 'none');
+}
+
+let data = {};
+async function laad() {
+  try {
+    const r = await fetch(`${DB}/stats/apps.json`, { cache: 'no-store' });
+    if (!r.ok) throw new Error('Firebase zegt ' + r.status);
+    data = (await r.json()) || {};
+    document.getElementById('fout').style.display = 'none';
+  } catch (e) { const f = document.getElementById('fout'); f.textContent = 'Kon de cijfers niet ophalen: ' + e.message; f.style.display = 'block'; return; }
+  teken();
+  opruimen();
+}
+function teken() {
+  const nu = Date.now(), vk = vandaagKey(), mk = vk.slice(0, 7);
+  let totNu = 0, totDag = 0, totMaand = 0, totJaar = 0; const totaal = new Array(DAGEN).fill(0);
+  const rijen = APPS.map(([id, naam]) => {
+    const a = data[id] || {}, on = a.online || {}, dag = a.dag || {};
+    const n = Object.values(on).filter(t => typeof t === 'number' && nu - t < 150000).length;
+    const reeks = Array.from({ length: DAGEN }, (_, i) => +dag[dagKey(i)] || 0);
+    reeks.forEach((v, i) => totaal[i] += v);
+    const jaar = reeks.reduce((s, v) => s + v, 0), maand = Object.entries(dag).filter(([k]) => k.startsWith(mk)).reduce((s, [, v]) => s + (+v || 0), 0), vandaag = +dag[vk] || 0;
+    totNu += n; totDag += vandaag; totMaand += maand; totJaar += jaar;
+    return { id, naam, n, reeks, jaar, maand, vandaag };
+  });
+  document.getElementById('tNu').textContent = fmt(totNu);
+  document.getElementById('tVandaag').textContent = fmt(totDag);
+  document.getElementById('tMaand').textContent = fmt(totMaand);
+  document.getElementById('tJaar').textContent = fmt(totJaar);
+  document.getElementById('tijd').textContent = new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const alles = { id: 'alles', naam: 'Alle programma\'s samen', n: totNu, reeks: totaal, jaar: totJaar, maand: totMaand, vandaag: totDag };
+  const lijst = document.getElementById('lijst');
+  lijst.innerHTML = [alles, ...rijen.sort((a, b) => b.n - a.n || b.jaar - a.jaar)].map(A => `
+    <section class="app" data-id="${A.id}">
+      <div class="kop"><h2>${A.naam}</h2>
+        <span class="cijfer nu ${A.n ? '' : 'stil'}">nu open <b>${fmt(A.n)}</b></span>
+        <span class="cijfer">vandaag <b>${fmt(A.vandaag)}</b></span>
+        <span class="cijfer">deze maand <b>${fmt(A.maand)}</b></span>
+        <span class="cijfer">2027 <b>${fmt(A.jaar)}</b></span></div>
+      ${grafiek(A.reeks, A.naam)}
+      <details><summary>Tabel per maand</summary><table><tr><th>Maand</th><th>Gebruikers</th><th>Drukste dag</th></tr>${MAAND.map((m, mi) => {
+        const idx = A.reeks.map((v, i) => [v, i]).filter(([, i]) => new Date(START + i * 864e5).getUTCMonth() === mi);
+        const som = idx.reduce((s, [v]) => s + v, 0), best = idx.reduce((b, c) => c[0] > b[0] ? c : b, [0, -1]);
+        return `<tr><th>${m}</th><td>${fmt(som)}</td><td>${best[0] ? new Date(START + best[1] * 864e5).getUTCDate() + ' ' + m + ' (' + best[0] + ')' : '–'}</td></tr>`; }).join('')}</table></details>
+    </section>`).join('');
+  lijst.querySelectorAll('.app').forEach(sec => { const A = sec.dataset.id === 'alles' ? alles : rijen.find(r => r.id === sec.dataset.id); koppelTip(sec.querySelector('svg'), A.reeks); });
+}
+// Oude sessies (> 10 min zonder teken) weghalen, zodat de lijst niet blijft groeien.
+async function opruimen() {
+  const nu = Date.now();
+  for (const [id] of APPS) { const on = (data[id] && data[id].online) || {};
+    for (const [sid, t] of Object.entries(on)) if (typeof t !== 'number' || nu - t > 600000) { try { await fetch(`${DB}/stats/apps/${id}/online/${encodeURIComponent(sid)}.json`, { method: 'DELETE' }); } catch (e) {} } }
+}
+laad(); setInterval(laad, 20000);
+</script>
+</body>
+</html>
