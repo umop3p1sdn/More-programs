@@ -149,7 +149,7 @@ live(); setInterval(live, 30000);
 // Delen
 const toast = t => { const e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 1800); };
 document.getElementById('deelKnop').addEventListener('click', async () => {
-  const d = { title:'More programs · Sjoerd v Room', text:'Free games and apps that run right in your browser — phone or Meta Quest:', url:'https://umop3p1sdn.github.io/More-programs/' };
+  const d = { title:'More programs · Sjoerd v Room', text:'Free games and apps that run right in your browser — phone or browser of your VR headset:', url:'https://umop3p1sdn.github.io/More-programs/' };
   if (navigator.share) { try { await navigator.share(d); } catch (e) {} return; }
   try { await navigator.clipboard.writeText(d.url); toast('Link copied'); } catch (e) { prompt('Copy this link:', d.url); }
 });
