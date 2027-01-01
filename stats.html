@@ -4,140 +4,409 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Gebruik 2027 · More programs</title>
+<title>Gebruik · More programs</title>
 <style>
-  .viz-root { color-scheme:dark; --surface-0:#0f0f10; --surface-1:#191919; --rand:#2a2a2a; --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2c2c2c; --series-1:#338ced; --good:#0aac23; }
+  .viz-root { color-scheme:dark; --surface-0:#0f0f10; --surface-1:#191919; --surface-2:#222; --rand:#2a2a2a; --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2c2c2c; --good:#0aac23; --accent:#338ced; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--surface-0); color:var(--text-primary); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 50px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:16px 14px 60px; }
   h1 { margin:6px 0 2px; font-size:26px; }
-  .sub { color:var(--text-secondary); margin:0 0 18px; }
-  .tegels { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:22px; }
-  .tegel { background:var(--surface-1); border:1px solid var(--rand); border-radius:12px; padding:12px 14px; }
+  h3 { margin:0 0 8px; font-size:15px; }
+  .sub { color:var(--text-secondary); margin:0 0 14px; font-size:13px; }
+  .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; }
+  .knoppen { display:flex; flex-wrap:wrap; gap:8px; }
+  .naar, .knop { color:var(--text-primary); background:var(--surface-1); border:1px solid var(--rand); border-radius:10px; padding:8px 14px; text-decoration:none; font:650 14px system-ui,sans-serif; cursor:pointer; }
+  .naar:hover, .knop:hover { border-color:var(--accent); }
+  .knop.ik { border-color:var(--good); color:#bff5c8; }
+  .kaart { background:var(--surface-1); border:1px solid var(--rand); border-radius:14px; padding:12px 14px; margin-bottom:12px; }
+  .tegels { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:12px; }
+  .tegel { background:var(--surface-1); border:1px solid var(--rand); border-radius:12px; padding:10px 14px; }
   .tegel .l { color:var(--text-secondary); font-size:13px; }
-  .tegel .g { font-size:30px; font-weight:750; line-height:1.15; font-variant-numeric:tabular-nums; }
-  .app { background:var(--surface-1); border:1px solid var(--rand); border-radius:14px; padding:14px 16px 10px; margin-bottom:14px; }
-  .kop { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin-bottom:6px; }
-  .kop h2 { margin:0; font-size:18px; flex:1 1 180px; }
-  .cijfer { color:var(--text-secondary); font-size:13px; }
-  .cijfer b { color:var(--text-primary); font-size:16px; font-variant-numeric:tabular-nums; }
-  .nu b::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--good); margin-right:6px; vertical-align:middle; }
-  .nu.stil b::before { background:#555; }
+  .tegel .g { font-size:28px; font-weight:750; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .open { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+  .open li { font-size:14px; } .open li .jij { color:var(--text-secondary); }
+  .open li::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--good); margin-right:8px; vertical-align:middle; }
+  .rij { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:0 0 8px; }
+  .rij .lbl { color:var(--text-secondary); font-size:13px; min-width:62px; }
+  .rij select { flex:1 1 150px; }
+  @media (max-width:600px){ .rij .lbl { min-width:100% !important; margin:4px 0 -2px !important; } }
+  .seg { display:inline-flex; background:var(--surface-2); border:1px solid var(--rand); border-radius:10px; padding:2px; flex-wrap:wrap; }
+  .seg button { background:none; border:0; color:var(--text-secondary); font:600 13px system-ui,sans-serif; padding:6px 10px; border-radius:8px; cursor:pointer; }
+  .seg button.aan { background:#2f3a48; color:var(--text-primary); }
+  select { background:var(--surface-2); color:var(--text-primary); border:1px solid var(--rand); border-radius:10px; padding:7px 10px; font:600 13px system-ui,sans-serif; max-width:100%; }
+  .periode { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:space-between; margin:4px 0 6px; }
+  .pijl { background:var(--surface-2); border:1px solid var(--rand); color:var(--text-primary); border-radius:8px; width:36px; height:32px; font-size:16px; cursor:pointer; }
+  .pijl:disabled { opacity:.35; cursor:default; }
+  .kruimel { font-size:13px; color:var(--text-secondary); } .kruimel a { color:var(--accent); cursor:pointer; text-decoration:none; }
+  .ptitel { font-weight:700; font-size:16px; }
+  .legenda { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; margin:4px 0 6px; }
+  .legenda span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--k); margin-right:6px; vertical-align:-1px; }
   svg { display:block; width:100%; height:auto; overflow:visible; }
   svg text { fill:var(--text-secondary); font:11px system-ui,sans-serif; }
-  .tip { position:fixed; pointer-events:none; background:#000; color:#fff; border:1px solid #444; border-radius:8px; padding:6px 9px; font-size:13px; display:none; z-index:9; white-space:nowrap; }
-  details { margin:2px 0 4px; color:var(--text-secondary); font-size:13px; }
-  summary { cursor:pointer; padding:4px 0; }
-  table { border-collapse:collapse; margin:6px 0; font-variant-numeric:tabular-nums; }
-  td, th { padding:3px 12px 3px 0; text-align:right; color:var(--text-primary); } th { color:var(--text-secondary); font-weight:600; text-align:left; }
-  .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; }
-  .naar { color:var(--text-primary); background:var(--surface-1); border:1px solid var(--rand); border-radius:10px; padding:8px 14px; text-decoration:none; font-weight:650; font-size:14px; }
-  .naar:hover { border-color:#338ced; }
-  .fout { background:#3a1515; border:1px solid #6b2a2a; padding:10px 12px; border-radius:10px; margin-bottom:14px; display:none; }
+  svg .kol { cursor:pointer; } svg .kol:hover .achter { fill:rgba(255,255,255,.05); }
+  .detail { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .lijst { list-style:none; margin:0; padding:0; font-size:14px; }
+  .lijst li { display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:5px 0; border-top:1px solid var(--rand); }
+  .lijst li:first-child { border-top:0; }
+  .lijst li.klik { cursor:pointer; } .lijst li.klik:hover .nm { color:var(--accent); }
+  .lijst .bij { grid-column:1/-1; color:var(--text-secondary); font-size:12px; }
+  .lijst .n { font-variant-numeric:tabular-nums; font-weight:650; }
+  .balk { grid-column:1/-1; height:4px; border-radius:2px; background:var(--grid); overflow:hidden; } .balk i { display:block; height:100%; background:var(--accent); border-radius:2px; }
+  .tabelvak { overflow:auto; max-height:520px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }
+  th, td { padding:5px 10px 5px 0; text-align:left; white-space:nowrap; border-top:1px solid var(--rand); }
+  th { color:var(--text-secondary); font-weight:600; cursor:pointer; position:sticky; top:0; background:var(--surface-1); user-select:none; }
+  th.aan { color:var(--text-primary); }
+  .tip { position:fixed; pointer-events:none; background:#000; color:#fff; border:1px solid #444; border-radius:8px; padding:7px 10px; font-size:13px; display:none; z-index:9; max-width:260px; }
+  .tip b { font-weight:700; } .tip .r { display:flex; justify-content:space-between; gap:14px; } .tip .r span::before { content:""; display:inline-block; width:8px; height:8px; border-radius:2px; background:var(--k); margin-right:6px; }
+  .fout { background:#3a1515; border:1px solid #6b2a2a; padding:10px 12px; border-radius:10px; margin-bottom:12px; display:none; }
+  .leeg { color:var(--text-secondary); font-size:14px; padding:8px 0; }
 </style>
 </head>
 <body class="viz-root">
 <div class="wrap">
-  <div class="top"><h1>Gebruik 2027</h1><a class="naar" id="naarMore" href="./">More programs ↗</a></div>
-  <p class="sub">Alle programma's van umop3p1sdn.github.io · bijgewerkt <span id="tijd">—</span> · dit adres staat nergens gelinkt</p>
+  <div class="top"><h1>Gebruik</h1><div class="knoppen"><button class="knop" id="ikKnop"></button><a class="naar" id="naarMore" href="./">More programs ↗</a></div></div>
+  <p class="sub">Alle programma's van umop3p1sdn.github.io · bijgewerkt <span id="tijd">—</span> · tijden in Nederlandse tijd</p>
   <div class="fout" id="fout"></div>
+
   <div class="tegels">
-    <div class="tegel"><div class="l">Nu open (alles)</div><div class="g" id="tNu">–</div></div>
-    <div class="tegel"><div class="l">Vandaag</div><div class="g" id="tVandaag">–</div></div>
+    <div class="tegel"><div class="l">Nu open</div><div class="g" id="tNu">–</div></div>
+    <div class="tegel"><div class="l">Bezoeken vandaag</div><div class="g" id="tVandaag">–</div></div>
     <div class="tegel"><div class="l">Deze maand</div><div class="g" id="tMaand">–</div></div>
-    <div class="tegel"><div class="l">Heel 2027</div><div class="g" id="tJaar">–</div></div>
+    <div class="tegel"><div class="l">Dit jaar</div><div class="g" id="tJaar">–</div></div>
   </div>
-  <div id="lijst"></div>
-  <p class="sub">"Nu open" = een teken in de laatste 2,5 minuut. "Per dag" = verschillende toestellen die het programma die dag openden (elk toestel telt 1× per dag). Anoniem: geen namen, geen plek.</p>
+
+  <div class="kaart"><h3>Nu open</h3><ul class="open" id="nuLijst"></ul></div>
+
+  <div class="kaart">
+    <div class="rij"><span class="lbl">App</span><select id="fApp"></select>
+      <span class="lbl" style="min-width:auto;margin-left:6px">Land</span><select id="fLand"></select>
+      <span class="lbl" style="min-width:auto;margin-left:6px">Toestel</span><select id="fToestel"></select></div>
+    <div class="rij"><span class="lbl">Verdeel op</span><div class="seg" id="fVerdeel"></div></div>
+    <div class="periode">
+      <div class="seg" id="fSchaal"></div>
+      <div style="display:flex;align-items:center;gap:8px"><button class="pijl" id="terug" aria-label="vorige">◀</button><span class="ptitel" id="ptitel"></span><button class="pijl" id="verder" aria-label="volgende">▶</button></div>
+    </div>
+    <div class="kruimel" id="kruimel"></div>
+    <div class="legenda" id="legenda"></div>
+    <div id="grafiek"></div>
+    <p class="sub" id="grafUitleg" style="margin:6px 0 0"></p>
+  </div>
+
+  <div class="detail">
+    <div class="kaart"><h3>Landen</h3><ul class="lijst" id="dLand"></ul></div>
+    <div class="kaart"><h3>Drukste uren</h3><div id="dUur"></div><p class="sub" id="dPiek" style="margin:6px 0 0"></p></div>
+    <div class="kaart"><h3>Apps</h3><ul class="lijst" id="dApp"></ul></div>
+    <div class="kaart"><h3>Toestel</h3><ul class="lijst" id="dToestel"></ul></div>
+    <div class="kaart"><h3>Nieuw of terug</h3><ul class="lijst" id="dNieuw"></ul></div>
+    <div class="kaart"><h3>Waar vandaan</h3><ul class="lijst" id="dBron"></ul></div>
+  </div>
+
+  <div class="kaart"><h3>Alle bezoeken in deze periode <span class="sub" id="tabN"></span></h3><div class="tabelvak"><table id="tabel"></table></div></div>
+  <p class="sub">Een bezoek = een programma openen (wie 30 minuten weg is en terugkomt, telt opnieuw). Land en regio komen uit de tijdzone van het toestel. Geen namen, geen IP, geen plaats. Toestellen met "Dit toestel ben ik" tellen niet mee.</p>
 </div>
 <div class="tip" id="tip"></div>
+<script src="tz.js"></script>
 <script>
 const DB = 'https://tracker-app-5ab7d-default-rtdb.europe-west1.firebasedatabase.app';
 const APPS = [['tracker','HO-ME Live Tracker'],['checkers','Checkers'],['basket','Basketball Manager'],['stepforward','Step Forward'],['piano','Piano Coach'],['cosmic','Cosmic Shooter'],['diepetrip','Diepe Trip']];
-const JAAR = 2027, START = Date.UTC(JAAR, 0, 1), DAGEN = 365;
+const APPNAAM = Object.fromEntries(APPS);
+const KLEUR = ['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'], OVERIG = '#6b6b6b';
+const TOESTEL = { telefoon:'📱 Telefoon', quest:'🥽 Quest', computer:'💻 Computer', tablet:'📱 Tablet' };
 const MAAND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-const dagKey = i => { const d = new Date(START + i * 864e5); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
-const vandaagKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const fmt = n => n.toLocaleString('nl-NL');
-const tip = document.getElementById('tip');
-function toonTip(e, t) { tip.textContent = t; tip.style.display = 'block'; const x = (e.touches ? e.touches[0] : e).clientX, y = (e.touches ? e.touches[0] : e).clientY;
-  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, x + 12) + 'px'; tip.style.top = (y - 38) + 'px'; }
-document.addEventListener('scroll', () => tip.style.display = 'none', { passive: true });
+const MAANDL = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const fmt = n => n.toLocaleString('nl-NL'), twee = n => String(n).padStart(2, '0');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+let landNaam; try { landNaam = new Intl.DisplayNames(['nl'], { type:'region' }); } catch (e) { landNaam = { of: c => c }; }
 
-// Staafgrafiek: 365 dunne staven, één kleur, maand-ticks, raster zacht.
-function grafiek(reeks, naam) {
-  const W = 1000, H = 150, L = 34, R = 6, T = 8, B = 20, pw = W - L - R, ph = H - T - B;
-  const max = Math.max(1, ...reeks), stap = max <= 5 ? 1 : Math.pow(10, Math.floor(Math.log10(max))) * (max / Math.pow(10, Math.floor(Math.log10(max))) > 5 ? 2 : 1);
-  const top = Math.ceil(max / stap) * stap, bw = pw / DAGEN;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${naam}: gebruikers per dag in ${JAAR}, hoogste ${max}">`;
-  for (let v = 0; v <= top; v += stap) { const y = T + ph - v / top * ph; s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
-  for (let m = 0; m < 12; m++) { const i = (Date.UTC(JAAR, m, 1) - START) / 864e5, x = L + i * bw; s += `<line x1="${x}" x2="${x}" y1="${T + ph}" y2="${T + ph + 4}" stroke="var(--grid)"/><text x="${x + 2}" y="${H - 4}">${MAAND[m]}</text>`; }
-  reeks.forEach((v, i) => { if (!v) return; const h = Math.max(1.5, v / top * ph), x = L + i * bw;
-    s += `<rect x="${x + 0.3}" y="${T + ph - h}" width="${Math.max(1, bw - 0.6)}" height="${h}" rx="${Math.min(2, bw / 2)}" fill="var(--series-1)"/>`; });
-  s += `<rect class="hit" x="${L}" y="${T}" width="${pw}" height="${ph + B}" fill="transparent"/></svg>`;
-  return s;
-}
-function koppelTip(svgEl, reeks) {
-  const hit = svgEl.querySelector('.hit');
-  const zet = e => { const r = svgEl.getBoundingClientRect(), x = ((e.touches ? e.touches[0] : e).clientX - r.left) / r.width * 1000;
-    const i = Math.floor((x - 34) / ((1000 - 40) / DAGEN)); if (i < 0 || i >= DAGEN) return;
-    const d = new Date(START + i * 864e5); toonTip(e, `${d.getUTCDate()} ${MAAND[d.getUTCMonth()]}: ${reeks[i] || 0} gebruikers`); };
-  hit.addEventListener('mousemove', zet); hit.addEventListener('touchstart', zet, { passive: true }); hit.addEventListener('touchmove', zet, { passive: true });
-  hit.addEventListener('mouseleave', () => tip.style.display = 'none');
-}
+// ---------- tijd in Nederlandse tijd ----------
+const NLF = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+function nl(ms) { const p = {}; for (const x of NLF.formatToParts(new Date(ms))) p[x.type] = x.value; return { j:+p.year, m:+p.month - 1, d:+p.day, u:+p.hour, min:+p.minute }; }
+const NU = () => nl(Date.now());
+const dagenIn = (j, m) => new Date(Date.UTC(j, m + 1, 0)).getUTCDate();
 
-let data = {};
-async function laad() {
+// ---------- land uit tijdzone (en anders uit de taal) ----------
+function plek(z, g) {
+  const t = (window.TZ || {})[z];
+  if (t) { const [cc, reg] = t.split('|'); return { cc, reg: regioNL(reg || '') }; }
+  const m = /-([A-Z]{2})$/.exec(g || ''); return m ? { cc:m[1], reg:'' } : { cc:'', reg:'' };
+}
+const REGIO = { Eastern:'Oost', Central:'Midden', Mountain:'Berggebied', Pacific:'Westkust', Alaska:'Alaska', Hawaii:'Hawaï', Atlantic:'Atlantisch' };
+function regioNL(r) { r = r.replace(/\s*\(.*\)/, '').trim(); if (!r || /^most\b|^mainland\b/i.test(r)) return ''; const w = r.split(/[\s-]/)[0]; return REGIO[w] ? REGIO[w] + (r.slice(w.length).trim() ? ' ' + r.slice(w.length).replace(/^\s*-\s*/, '· ').trim() : '') : r; }
+const vlag = cc => cc && cc.length === 2 ? String.fromCodePoint(...[...cc].map(c => 127397 + c.charCodeAt(0))) : '🌐';
+const landTekst = cc => cc ? (landNaam.of(cc) || cc) : 'Onbekend';
+
+// ---------- eigen toestel ----------
+const ikKnop = document.getElementById('ikKnop');
+function ik() { try { return localStorage.getItem('more-ik') === '1'; } catch (e) { return false; } }
+function ikToon() { const a = ik(); ikKnop.textContent = a ? '✓ Dit toestel ben ik' : 'Dit toestel ben ik'; ikKnop.classList.toggle('ik', a);
+  ikKnop.title = a ? 'Dit toestel telt niet mee. Tik om weer mee te tellen.' : 'Tik hier op je eigen telefoon, Quest en pc: dan tel jij niet mee.'; }
+ikKnop.onclick = () => { try { if (ik()) localStorage.removeItem('more-ik'); else localStorage.setItem('more-ik', '1'); } catch (e) {} ikToon(); };
+ikToon();
+
+// ---------- data ophalen ----------
+const maanden = {};            // 'JJJJ-MM' -> [bezoeken], geladen
+const bezig = {};
+let online = {}, fout = '';
+function toonFout(t) { const f = document.getElementById('fout'); f.textContent = t; f.style.display = t ? 'block' : 'none'; }
+function verrijk(k, r) {
+  if (!r || typeof r.t !== 'number') return null;
+  const p = plek(r.z, r.g), w = nl(r.t);
+  return { k, app:r.a || '?', t:r.t, e:typeof r.e === 'number' ? r.e : r.t, cc:p.cc, reg:p.reg, d:TOESTEL[r.d] ? r.d : 'computer', n:r.n ? 1 : 0, b:r.b || '', w };
+}
+async function laadMaand(mk, vers) {
+  if (maanden[mk] && !vers) return;
+  if (bezig[mk]) return bezig[mk];
+  bezig[mk] = (async () => {
+    try {
+      const r = await fetch(`${DB}/stats/v/${mk}.json`, { cache:'no-store' });
+      if (!r.ok) throw new Error('Firebase zegt ' + r.status);
+      const j = (await r.json()) || {};
+      maanden[mk] = Object.entries(j).map(([k, v]) => verrijk(k, v)).filter(Boolean);
+      toonFout('');
+    } catch (e) { toonFout('Kon de bezoeken niet ophalen: ' + e.message); if (!maanden[mk]) maanden[mk] = []; }
+    finally { delete bezig[mk]; }
+  })();
+  return bezig[mk];
+}
+async function laadOnline() {
   try {
-    const r = await fetch(`${DB}/stats/apps.json`, { cache: 'no-store' });
+    const r = await fetch(`${DB}/stats/apps.json`, { cache:'no-store' });
     if (!r.ok) throw new Error('Firebase zegt ' + r.status);
-    data = (await r.json()) || {};
-    document.getElementById('fout').style.display = 'none';
-  } catch (e) { const f = document.getElementById('fout'); f.textContent = 'Kon de cijfers niet ophalen: ' + e.message; f.style.display = 'block'; return; }
-  teken();
-  opruimen();
+    const j = (await r.json()) || {}; online = {};
+    for (const [id, a] of Object.entries(j)) online[id] = (a && a.online) || {};
+    opruimen();
+  } catch (e) { toonFout('Kon "nu open" niet ophalen: ' + e.message); }
 }
-function teken() {
-  const nu = Date.now(), vk = vandaagKey(), mk = vk.slice(0, 7);
-  let totNu = 0, totDag = 0, totMaand = 0, totJaar = 0; const totaal = new Array(DAGEN).fill(0);
-  const rijen = APPS.map(([id, naam]) => {
-    const a = data[id] || {}, on = a.online || {}, dag = a.dag || {};
-    const n = Object.values(on).filter(t => typeof t === 'number' && nu - t < 150000).length;
-    const reeks = Array.from({ length: DAGEN }, (_, i) => +dag[dagKey(i)] || 0);
-    reeks.forEach((v, i) => totaal[i] += v);
-    const jaar = reeks.reduce((s, v) => s + v, 0), maand = Object.entries(dag).filter(([k]) => k.startsWith(mk)).reduce((s, [, v]) => s + (+v || 0), 0), vandaag = +dag[vk] || 0;
-    totNu += n; totDag += vandaag; totMaand += maand; totJaar += jaar;
-    return { id, naam, n, reeks, jaar, maand, vandaag };
-  });
-  document.getElementById('tNu').textContent = fmt(totNu);
-  document.getElementById('tVandaag').textContent = fmt(totDag);
-  document.getElementById('tMaand').textContent = fmt(totMaand);
-  document.getElementById('tJaar').textContent = fmt(totJaar);
-  document.getElementById('tijd').textContent = new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  const alles = { id: 'alles', naam: 'Alle programma\'s samen', n: totNu, reeks: totaal, jaar: totJaar, maand: totMaand, vandaag: totDag };
-  const lijst = document.getElementById('lijst');
-  lijst.innerHTML = [alles, ...rijen.sort((a, b) => b.n - a.n || b.jaar - a.jaar)].map(A => `
-    <section class="app" data-id="${A.id}">
-      <div class="kop"><h2>${A.naam}</h2>
-        <span class="cijfer nu ${A.n ? '' : 'stil'}">nu open <b>${fmt(A.n)}</b></span>
-        <span class="cijfer">vandaag <b>${fmt(A.vandaag)}</b></span>
-        <span class="cijfer">deze maand <b>${fmt(A.maand)}</b></span>
-        <span class="cijfer">2027 <b>${fmt(A.jaar)}</b></span></div>
-      ${grafiek(A.reeks, A.naam)}
-      <details><summary>Tabel per maand</summary><table><tr><th>Maand</th><th>Gebruikers</th><th>Drukste dag</th></tr>${MAAND.map((m, mi) => {
-        const idx = A.reeks.map((v, i) => [v, i]).filter(([, i]) => new Date(START + i * 864e5).getUTCMonth() === mi);
-        const som = idx.reduce((s, [v]) => s + v, 0), best = idx.reduce((b, c) => c[0] > b[0] ? c : b, [0, -1]);
-        return `<tr><th>${m}</th><td>${fmt(som)}</td><td>${best[0] ? new Date(START + best[1] * 864e5).getUTCDate() + ' ' + m + ' (' + best[0] + ')' : '–'}</td></tr>`; }).join('')}</table></details>
-    </section>`).join('');
-  lijst.querySelectorAll('.app').forEach(sec => { const A = sec.dataset.id === 'alles' ? alles : rijen.find(r => r.id === sec.dataset.id); koppelTip(sec.querySelector('svg'), A.reeks); });
-}
-// Oude sessies (> 10 min zonder teken) weghalen, zodat de lijst niet blijft groeien.
-async function opruimen() {
+async function opruimen() {   // sessies zonder teken in 10 min weghalen
   const nu = Date.now();
-  for (const [id] of APPS) { const on = (data[id] && data[id].online) || {};
-    for (const [sid, t] of Object.entries(on)) if (typeof t !== 'number' || nu - t > 600000) { try { await fetch(`${DB}/stats/apps/${id}/online/${encodeURIComponent(sid)}.json`, { method: 'DELETE' }); } catch (e) {} } }
+  for (const [id, on] of Object.entries(online)) for (const [sid, v] of Object.entries(on)) {
+    const t = typeof v === 'number' ? v : v && v.t;
+    if (typeof t !== 'number' || nu - t > 600000) { try { await fetch(`${DB}/stats/apps/${id}/online/${encodeURIComponent(sid)}.json`, { method:'DELETE' }); } catch (e) {} }
+  }
 }
-laad(); setInterval(laad, 20000);
+
+// ---------- staat ----------
+const S = { schaal:'maand', j:NU().j, m:NU().m, d:NU().d, app:'', land:'', toestel:'', verdeel:'' };
+const mk = (j, m) => j + '-' + twee(m + 1);
+function nodigeMaanden() {
+  const n = NU(), lijst = [];
+  const voeg = (j, m) => { if (m < 0) { j--; m = 11; } if (m > 11) { j++; m = 0; } if (j < 2027 || j > n.j || (j === n.j && m > n.m)) return; lijst.push(mk(j, m)); };
+  if (S.schaal === 'jaar') for (let m = 0; m < 12; m++) voeg(S.j, m);
+  else { voeg(S.j, S.m - 1); voeg(S.j, S.m); voeg(S.j, S.m + 1); }   // randen: een bezoeker elders kan nog in "vorige maand" staan
+  return [...new Set(lijst)];
+}
+function inPeriode(r) {
+  const w = r.w; if (w.j !== S.j) return false;
+  if (S.schaal === 'jaar') return true;
+  if (w.m !== S.m) return false;
+  return S.schaal === 'maand' || w.d === S.d;
+}
+function gefilterd() {
+  const uit = [], gezien = new Set();
+  for (const k of nodigeMaanden()) for (const r of maanden[k] || []) {
+    if (gezien.has(r.k)) continue; gezien.add(r.k);
+    if (!inPeriode(r)) continue;
+    if (S.app && r.app !== S.app) continue;
+    if (S.land && r.cc !== S.land) continue;
+    if (S.toestel && r.d !== S.toestel) continue;
+    uit.push(r);
+  }
+  return uit;
+}
+function allesGeladen() { const uit = []; for (const l of Object.values(maanden)) uit.push(...l); return uit; }
+
+// ---------- besturing ----------
+function segment(el, opties, waarde, zet) {
+  el.innerHTML = opties.map(([v, t]) => `<button data-v="${v}" class="${v === waarde ? 'aan' : ''}">${t}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { zet(b.dataset.v); teken(); });
+}
+function selecties(basis) {
+  const telApp = {}, telLand = {}, telT = {};
+  for (const r of basis) { telApp[r.app] = (telApp[r.app] || 0) + 1; telLand[r.cc] = (telLand[r.cc] || 0) + 1; telT[r.d] = (telT[r.d] || 0) + 1; }
+  const vul = (el, leeg, lijst, waarde) => { el.innerHTML = `<option value="">${leeg}</option>` + lijst.map(([v, t]) => `<option value="${esc(v)}" ${v === waarde ? 'selected' : ''}>${esc(t)}</option>`).join(''); };
+  vul(document.getElementById('fApp'), 'Alle apps', APPS.map(([id, nm]) => [id, nm + (telApp[id] ? ` (${telApp[id]})` : '')]), S.app);
+  const landen = Object.keys(telLand).filter(c => c !== undefined).sort((a, b) => telLand[b] - telLand[a]);
+  if (S.land && !landen.includes(S.land)) landen.unshift(S.land);
+  vul(document.getElementById('fLand'), 'Alle landen', landen.map(c => [c, `${vlag(c)} ${landTekst(c)}${telLand[c] ? ` (${telLand[c]})` : ''}`]), S.land);
+  vul(document.getElementById('fToestel'), 'Alle toestellen', Object.entries(TOESTEL).map(([v, t]) => [v, t + (telT[v] ? ` (${telT[v]})` : '')]), S.toestel);
+}
+document.getElementById('fApp').onchange = e => { S.app = e.target.value; teken(); };
+document.getElementById('fLand').onchange = e => { S.land = e.target.value; teken(); };
+document.getElementById('fToestel').onchange = e => { S.toestel = e.target.value; teken(); };
+function stap(r) {
+  if (S.schaal === 'jaar') S.j += r;
+  else if (S.schaal === 'maand') { S.m += r; if (S.m < 0) { S.m = 11; S.j--; } if (S.m > 11) { S.m = 0; S.j++; } S.d = Math.min(S.d, dagenIn(S.j, S.m)); }
+  else { const t = new Date(Date.UTC(S.j, S.m, S.d + r)); S.j = t.getUTCFullYear(); S.m = t.getUTCMonth(); S.d = t.getUTCDate(); }
+  teken();
+}
+document.getElementById('terug').onclick = () => stap(-1);
+document.getElementById('verder').onclick = () => stap(1);
+function kanTerug() { if (S.schaal === 'jaar') return S.j > 2027; if (S.schaal === 'maand') return S.j > 2027 || S.m > 0; return S.j > 2027 || S.m > 0 || S.d > 1; }
+function kanVerder() { const n = NU(); if (S.schaal === 'jaar') return S.j < n.j; if (S.schaal === 'maand') return S.j < n.j || S.m < n.m; return S.j < n.j || S.m < n.m || S.d < n.d; }
+
+// ---------- staafgrafiek (gestapeld als "verdeel op" aan staat) ----------
+const tip = document.getElementById('tip');
+function toonTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; const p = e.touches ? e.touches[0] : e;
+  tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, p.clientX + 12)) + 'px'; tip.style.top = Math.max(8, p.clientY - tip.offsetHeight - 10) + 'px'; }
+document.addEventListener('scroll', () => tip.style.display = 'none', { passive:true });
+function sleutelVan(r) { return S.verdeel === 'app' ? r.app : S.verdeel === 'land' ? r.cc : S.verdeel === 'toestel' ? r.d : 'alles'; }
+function labelVan(k) { return S.verdeel === 'app' ? (APPNAAM[k] || k) : S.verdeel === 'land' ? `${vlag(k)} ${landTekst(k)}` : S.verdeel === 'toestel' ? TOESTEL[k] : 'Bezoeken'; }
+function kleurVoor(reeksen) {   // kleur hoort bij het ding, niet bij de rang: vaste volgorde over alle geladen data
+  const k = {};
+  if (S.verdeel === 'app') APPS.forEach(([id], i) => k[id] = KLEUR[i]);
+  else if (S.verdeel === 'toestel') Object.keys(TOESTEL).forEach((t, i) => k[t] = KLEUR[i]);
+  else if (S.verdeel === 'land') { const tel = {}; for (const r of allesGeladen()) tel[r.cc] = (tel[r.cc] || 0) + 1; Object.keys(tel).sort((a, b) => tel[b] - tel[a] || a.localeCompare(b)).slice(0, 7).forEach((c, i) => k[c] = KLEUR[i]); }
+  else k.alles = KLEUR[0];
+  return s => k[s] || OVERIG;
+}
+function grafiek(rs) {
+  const n = NU();
+  let vakken, lbl, vanR, titelVak;
+  if (S.schaal === 'jaar') { vakken = 12; lbl = i => MAAND[i]; vanR = r => r.w.m; titelVak = i => `${MAANDL[i]} ${S.j}`; }
+  else if (S.schaal === 'maand') { vakken = dagenIn(S.j, S.m); lbl = i => String(i + 1); vanR = r => r.w.d - 1; titelVak = i => `${i + 1} ${MAANDL[S.m]}`; }
+  else { vakken = 24; lbl = i => twee(i); vanR = r => r.w.u; titelVak = i => `${twee(i)}:00 – ${twee(i + 1 === 24 ? 0 : i + 1)}:00`; }
+  // reeksen: top 7 + overig
+  const totS = {}; for (const r of rs) { const s = sleutelVan(r); totS[s] = (totS[s] || 0) + 1; }
+  let reeks = Object.keys(totS).sort((a, b) => totS[b] - totS[a]);
+  const kl = kleurVoor(reeks);
+  if (S.verdeel === 'app') reeks = APPS.map(a => a[0]).filter(a => totS[a]);
+  if (S.verdeel === 'toestel') reeks = Object.keys(TOESTEL).filter(t => totS[t]);
+  let overig = false; if (S.verdeel === 'land' && reeks.length > 7) { reeks = reeks.filter(s => kl(s) !== OVERIG); overig = true; }
+  const M = Array.from({ length:vakken }, () => ({}));
+  for (const r of rs) { const i = vanR(r); if (i < 0 || i >= vakken) continue; let s = sleutelVan(r); if (!reeks.includes(s)) s = '__overig'; M[i][s] = (M[i][s] || 0) + 1; }
+  const volgorde = overig ? [...reeks, '__overig'] : reeks;
+  const kleur = s => s === '__overig' ? OVERIG : kl(s), naam = s => s === '__overig' ? 'Overig' : labelVan(s);
+  document.getElementById('legenda').innerHTML = S.verdeel && volgorde.length ? volgorde.map(s => `<span style="--k:${kleur(s)}">${esc(naam(s))} <b>${fmt(s === '__overig' ? rs.length - reeks.reduce((a, x) => a + (totS[x] || 0), 0) : totS[s])}</b></span>`).join('') : '';
+  const som = M.map(o => Object.values(o).reduce((a, b) => a + b, 0)), max = Math.max(1, ...som);
+  const vak = document.getElementById('grafiek'), W = Math.max(280, vak.clientWidth || 1000), H = W < 600 ? 220 : 240, L = 30, R = 4, T = 10, B = 22, pw = W - L - R, ph = H - T - B;
+  const mag = Math.pow(10, Math.floor(Math.log10(max))), stapG = max <= 5 ? 1 : mag * (max / mag > 5 ? 2 : 1), top = Math.ceil(max / stapG) * stapG;
+  const bw = pw / vakken, gap = Math.min(6, bw * 0.25);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bezoeken per ${S.schaal === 'jaar' ? 'maand' : S.schaal === 'maand' ? 'dag' : 'uur'}">`;
+  for (let v = 0; v <= top; v += stapG) { const y = T + ph - v / top * ph; s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
+  const elke = Math.max(1, Math.ceil(vakken / Math.floor(pw / 26)));   // labels nooit over elkaar
+  for (let i = 0; i < vakken; i++) {
+    const x = L + i * bw, toek = (S.schaal === 'jaar' && S.j === n.j && i > n.m) || (S.schaal === 'maand' && S.j === n.j && S.m === n.m && i + 1 > n.d) || (S.schaal === 'dag' && S.j === n.j && S.m === n.m && S.d === n.d && i > n.u);
+    s += `<g class="kol" data-i="${i}"><rect class="achter" x="${x}" y="${T}" width="${bw}" height="${ph + B}" fill="transparent"/>`;
+    let y = T + ph; const vol = som[i]; const segs = volgorde.filter(k => M[i][k]);
+    segs.forEach((k, si) => { const h = M[i][k] / top * ph, boven = si === segs.length - 1;
+      const yy = y - h + (si ? 0 : 0); const hh = Math.max(1, h - (si < segs.length - 1 ? 2 : 0));
+      s += boven ? `<path d="M${x + gap / 2},${y} v${-(hh - Math.min(4, hh))} q0,${-Math.min(4, hh)} ${Math.min(4, (bw - gap) / 2)},${-Math.min(4, hh)} h${bw - gap - 2 * Math.min(4, (bw - gap) / 2)} q${Math.min(4, (bw - gap) / 2)},0 ${Math.min(4, (bw - gap) / 2)},${Math.min(4, hh)} v${hh - Math.min(4, hh)} z" fill="${kleur(k)}"/>`
+                 : `<rect x="${x + gap / 2}" y="${y - hh}" width="${bw - gap}" height="${hh}" fill="${kleur(k)}"/>`;
+      y -= h; });
+    if (toek && !vol) s += `<line x1="${x + gap / 2}" x2="${x + bw - gap / 2}" y1="${T + ph - 0.5}" y2="${T + ph - 0.5}" stroke="var(--grid)" stroke-dasharray="3 3"/>`;
+    if (i % elke === 0) s += `<text x="${x + bw / 2}" y="${H - 5}" text-anchor="middle">${lbl(i)}</text>`;
+    s += `</g>`;
+  }
+  s += `</svg>`;
+  vak.innerHTML = s;
+  vak.querySelectorAll('.kol').forEach(g => {
+    const i = +g.dataset.i;
+    const html = () => `<b>${titelVak(i)}</b><br>${fmt(som[i])} bezoek${som[i] === 1 ? '' : 'en'}` + (S.verdeel ? volgorde.filter(k => M[i][k]).map(k => `<div class="r"><span style="--k:${kleur(k)}">${esc(naam(k))}</span><b>${M[i][k]}</b></div>`).join('') : '') + (S.schaal !== 'dag' ? '<br><span style="color:#9c9c9c">tik = inzoomen</span>' : '');
+    g.addEventListener('mousemove', e => toonTip(e, html())); g.addEventListener('mouseleave', () => tip.style.display = 'none');
+    g.addEventListener('click', e => {
+      if (S.schaal === 'dag') { toonTip(e, html()); return; }
+      if (matchMedia('(hover:none)').matches && g.dataset.tik !== '1') { vak.querySelectorAll('.kol').forEach(x => x.dataset.tik = ''); g.dataset.tik = '1'; toonTip(e, html()); return; }   // telefoon: 1e tik = info, 2e = inzoomen
+      tip.style.display = 'none';
+      if (S.schaal === 'jaar') { S.schaal = 'maand'; S.m = i; S.d = 1; } else { S.schaal = 'dag'; S.d = i + 1; }
+      teken();
+    });
+  });
+  document.getElementById('grafUitleg').textContent = rs.length ? (S.schaal === 'dag' ? 'Bezoeken per uur.' : `Tik op een ${S.schaal === 'jaar' ? 'maand' : 'dag'} om in te zoomen.`) : 'Nog geen bezoeken in deze periode.';
+}
+
+// ---------- details ----------
+function lijstHtml(rijen, tot, klik) {
+  if (!rijen.length) return '<li class="leeg">–</li>';
+  return rijen.map(([k, t, n, bij]) => `<li class="${klik ? 'klik' : ''}" data-k="${esc(k)}"><span class="nm">${t}</span><span class="n">${fmt(n)}${tot ? ` <span style="color:#9c9c9c;font-weight:400">${Math.round(n / tot * 100)}%</span>` : ''}</span>${bij ? `<span class="bij">${bij}</span>` : ''}<span class="balk"><i style="width:${tot ? n / tot * 100 : 0}%"></i></span></li>`).join('');
+}
+const duur = ms => { const m = Math.round(ms / 60000); return m < 1 ? '< 1 min' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' u ' + twee(m % 60); };
+function details(rs) {
+  const tot = rs.length, groep = f => { const o = {}; for (const r of rs) { const k = f(r); (o[k] = o[k] || []).push(r); } return Object.entries(o).sort((a, b) => b[1].length - a[1].length); };
+  // landen, met per land de apps en de regio's
+  const L = groep(r => r.cc).map(([cc, l]) => {
+    const apps = {}, reg = {}; l.forEach(r => { apps[r.app] = (apps[r.app] || 0) + 1; if (r.reg) reg[r.reg] = (reg[r.reg] || 0) + 1; });
+    const a = Object.entries(apps).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${esc(APPNAAM[k] || k)} ${v}`).join(' · ');
+    const rg = Object.entries(reg).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k, v]) => `${esc(k)} ${v}`).join(' · ');
+    return [cc, `${vlag(cc)} ${esc(landTekst(cc))}`, l.length, a + (rg ? `<br>regio: ${rg}` : '')]; });
+  const dl = document.getElementById('dLand'); dl.innerHTML = lijstHtml(L.slice(0, 15), tot, true);
+  dl.querySelectorAll('li.klik').forEach(li => li.onclick = () => { S.land = S.land === li.dataset.k ? '' : li.dataset.k; teken(); });
+  const da = document.getElementById('dApp'); da.innerHTML = lijstHtml(groep(r => r.app).map(([k, l]) => [k, esc(APPNAAM[k] || k), l.length, 'gemiddeld ' + duur(l.reduce((s, r) => s + (r.e - r.t), 0) / l.length) + ' open']), tot, true);
+  da.querySelectorAll('li.klik').forEach(li => li.onclick = () => { S.app = S.app === li.dataset.k ? '' : li.dataset.k; teken(); });
+  const dt = document.getElementById('dToestel'); dt.innerHTML = lijstHtml(groep(r => r.d).map(([k, l]) => [k, TOESTEL[k], l.length]), tot, true);
+  dt.querySelectorAll('li.klik').forEach(li => li.onclick = () => { S.toestel = S.toestel === li.dataset.k ? '' : li.dataset.k; teken(); });
+  document.getElementById('dNieuw').innerHTML = lijstHtml([['1', 'Eerste keer', rs.filter(r => r.n).length], ['0', 'Kwam terug', rs.filter(r => !r.n).length]].filter(x => x[2]), tot);
+  document.getElementById('dBron').innerHTML = lijstHtml(groep(r => r.b).map(([k, l]) => [k, k ? esc(APPNAAM[k] || k) : 'Direct / onbekend', l.length]).slice(0, 10), tot);
+  // drukste uren van de dag (over de hele periode)
+  const U = new Array(24).fill(0); rs.forEach(r => U[r.w.u]++); const mx = Math.max(1, ...U);
+  const du = document.getElementById('dUur'), UW = Math.max(200, du.clientWidth || 300), bw2 = (UW - 4) / 24;
+  let s = `<svg viewBox="0 0 ${UW} 110" role="img" aria-label="Bezoeken per uur van de dag">`;
+  U.forEach((v, i) => { const h = v / mx * 80, x = 2 + i * bw2; s += `<g class="kol uur" data-i="${i}"><rect x="${x}" y="4" width="${bw2}" height="100" fill="transparent"/>${v ? `<rect x="${x + 1}" y="${86 - h}" width="${bw2 - 2}" height="${h}" rx="${Math.min(3, bw2 / 3)}" fill="var(--accent)"/>` : ''}${i % 6 === 0 ? `<text x="${x + bw2 / 2}" y="104" text-anchor="middle">${twee(i)}</text>` : ''}</g>`; });
+  s += `<line x1="2" x2="${UW - 2}" y1="86.5" y2="86.5" stroke="var(--grid)"/></svg>`;
+  du.innerHTML = s;
+  du.querySelectorAll('.uur').forEach(g => { const i = +g.dataset.i, f = e => toonTip(e, `<b>${twee(i)}:00 – ${twee((i + 1) % 24)}:00</b><br>${fmt(U[i])} bezoek${U[i] === 1 ? '' : 'en'}`); g.addEventListener('mousemove', f); g.addEventListener('click', f); g.addEventListener('mouseleave', () => tip.style.display = 'none'); });
+  const piek = U.indexOf(Math.max(...U));
+  document.getElementById('dPiek').textContent = tot ? `Piek: ${twee(piek)}:00 – ${twee((piek + 1) % 24)}:00 (${U[piek]} bezoeken)` : '';
+}
+
+// ---------- sorteerbare tabel ----------
+const KOL = [['t', 'Begin'], ['app', 'App'], ['land', 'Land'], ['reg', 'Regio'], ['d', 'Toestel'], ['duur', 'Open'], ['n', 'Nieuw'], ['b', 'Vandaan']];
+let sorteer = { k:'t', af:true };
+function waarde(r, k) { return k === 'land' ? landTekst(r.cc) : k === 'duur' ? r.e - r.t : k === 'app' ? (APPNAAM[r.app] || r.app) : r[k]; }
+function tabel(rs) {
+  const rij = [...rs].sort((a, b) => { const x = waarde(a, sorteer.k), y = waarde(b, sorteer.k); const c = typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'nl'); return sorteer.af ? -c : c; });
+  const MAX = 500;
+  document.getElementById('tabN').textContent = rs.length > MAX ? `(${fmt(rs.length)}, eerste ${MAX} getoond)` : `(${fmt(rs.length)})`;
+  const t = document.getElementById('tabel');
+  t.innerHTML = `<tr>${KOL.map(([k, nm]) => `<th data-k="${k}" class="${sorteer.k === k ? 'aan' : ''}">${nm}${sorteer.k === k ? (sorteer.af ? ' ▼' : ' ▲') : ''}</th>`).join('')}</tr>` +
+    (rij.length ? rij.slice(0, MAX).map(r => { const w = r.w; return `<tr><td>${w.d} ${MAAND[w.m]} ${twee(w.u)}:${twee(w.min)}</td><td>${esc(APPNAAM[r.app] || r.app)}</td><td>${vlag(r.cc)} ${esc(landTekst(r.cc))}</td><td>${esc(r.reg || '–')}</td><td>${TOESTEL[r.d]}</td><td>${duur(r.e - r.t)}</td><td>${r.n ? 'ja' : 'nee'}</td><td>${esc(r.b ? (APPNAAM[r.b] || r.b) : '–')}</td></tr>`; }).join('') : `<tr><td colspan="8" class="leeg">Nog geen bezoeken in deze periode.</td></tr>`);
+  t.querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; sorteer = { k, af:sorteer.k === k ? !sorteer.af : (k === 't' || k === 'duur') }; tabel(rs); });
+}
+
+// ---------- nu open + tegels ----------
+function nuOpen() {
+  const nu = Date.now(), rijen = [];
+  for (const [id, on] of Object.entries(online)) for (const v of Object.values(on)) {
+    const o = typeof v === 'number' ? { t:v } : v || {}; if (typeof o.t !== 'number' || nu - o.t > 150000) continue;
+    const p = plek(o.z, ''); rijen.push({ id, s:typeof o.s === 'number' ? o.s : o.t, cc:p.cc, d:o.d, ik:!!o.ik });
+  }
+  rijen.sort((a, b) => a.ik - b.ik || a.s - b.s);
+  document.getElementById('tNu').textContent = fmt(rijen.filter(r => !r.ik).length) + (rijen.some(r => r.ik) ? ' + jij' : '');
+  document.getElementById('nuLijst').innerHTML = rijen.length ? rijen.map(r => { const w = nl(r.s); return `<li>${vlag(r.cc)} ${r.d && TOESTEL[r.d] ? TOESTEL[r.d].split(' ')[0] : ''} ${esc(APPNAAM[r.id] || r.id)} · sinds ${twee(w.u)}:${twee(w.min)}${r.ik ? ' <span class="jij">(jij)</span>' : ''}</li>`; }).join('') : '<li class="leeg" style="list-style:none">Niemand op dit moment.</li>';
+}
+function tegels() {
+  const n = NU(), alles = allesGeladen(); let dag = 0, maand = 0, jaar = 0;
+  for (const r of alles) { if (r.w.j !== n.j) continue; jaar++; if (r.w.m === n.m) { maand++; if (r.w.d === n.d) dag++; } }
+  document.getElementById('tVandaag').textContent = fmt(dag);
+  document.getElementById('tMaand').textContent = fmt(maand);
+  document.getElementById('tJaar').textContent = fmt(jaar);
+}
+
+// ---------- alles tekenen ----------
+async function teken() {
+  segment(document.getElementById('fSchaal'), [['jaar', 'Jaar'], ['maand', 'Maand'], ['dag', 'Dag']], S.schaal, v => { S.schaal = v; });
+  segment(document.getElementById('fVerdeel'), [['', 'Niets'], ['app', 'App'], ['land', 'Land'], ['toestel', 'Toestel']], S.verdeel, v => { S.verdeel = v; });
+  document.getElementById('ptitel').textContent = S.schaal === 'jaar' ? S.j : S.schaal === 'maand' ? `${MAANDL[S.m]} ${S.j}` : `${S.d} ${MAANDL[S.m]} ${S.j}`;
+  const kr = document.getElementById('kruimel');
+  kr.innerHTML = S.schaal === 'jaar' ? '' : `<a data-s="jaar">${S.j}</a>` + (S.schaal === 'dag' ? ` › <a data-s="maand">${MAANDL[S.m]}</a> › ${S.d}` : ` › ${MAANDL[S.m]}`);
+  kr.querySelectorAll('a').forEach(a => a.onclick = () => { S.schaal = a.dataset.s; teken(); });
+  document.getElementById('terug').disabled = !kanTerug(); document.getElementById('verder').disabled = !kanVerder();
+  await Promise.all(nodigeMaanden().map(k => laadMaand(k)));
+  const basis = gefilterd();
+  const zonderFilter = (() => { const o = { app:S.app, land:S.land, toestel:S.toestel }; S.app = S.land = S.toestel = ''; const r = gefilterd(); Object.assign(S, o); return r; })();
+  selecties(zonderFilter);
+  grafiek(basis); details(basis); tabel(basis); tegels(); nuOpen();
+  document.getElementById('tijd').textContent = new Date().toLocaleTimeString('nl-NL', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+}
+async function ververs() {
+  const n = NU(), rest = [];   // hele lopende jaar (voor de tegels) en vorige maand; alleen de lopende maand steeds vers
+  for (let m = 0; m < n.m; m++) rest.push(laadMaand(mk(n.j, m)));
+  if (n.m === 0 && n.j > 2027) rest.push(laadMaand(mk(n.j - 1, 11)));
+  await Promise.all([laadOnline(), laadMaand(mk(n.j, n.m), true), ...rest]);
+  teken();
+}
+ververs(); setInterval(ververs, 30000);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(teken, 200); });
 </script>
 </body>
 </html>
